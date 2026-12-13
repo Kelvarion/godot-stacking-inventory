@@ -1,0 +1,45 @@
+# Stacking Inventory for Godot 4
+
+A slot-based inventory with stacking, a slot limit and an optional weight limit, in typed GDScript. `add_item()`
+returns whatever did not fit, so nothing is lost silently, and the whole inventory saves as plain JSON-safe data.
+
+Tested on Godot 4.3, 4.7.2 and 4.8 (standard build, Windows). Web, mobile and C# projects have not been tested.
+
+## Try it
+
+Open `project.godot` and press F5. `1`-`4` add items, `R` removes wood, `S` sorts, `X` clears.
+
+## Add it to your game
+
+Copy `addons/kelvarion_items/` into your project.
+
+```gdscript
+var registry := KlvItemRegistry.new()
+registry.register(KlvItem.make("wood", "Timber", "resource", 99, 0.5))
+var bag := KlvInventory.new(registry, 12, 40.0)
+var leftover := bag.add_item("wood", 120)   # 80 fit by weight, 40 come back
+
+bag.remove_item("wood", 5)       # returns how many were taken
+bag.count_of("wood")             # 75
+bag.move_slot(0, 3)              # move, merge or swap
+bag.sort_items()
+var saved := bag.to_dict()       # plain JSON-safe data
+bag.apply_dict(saved)            # skips ids you no longer have
+```
+
+Limits: no UI panel and no drag and drop in this sample; items are ids and counts (no durability or per-item data).
+
+## How it was made
+
+Written with AI assistance and checked by automated tests.
+
+## License
+
+[MIT](LICENSE).
+
+## More
+
+- This sample on itch.io: <https://kelvarion.itch.io/godot-stacking-inventory>
+- The full Inventory, Equipment & Crafting Kit (separate paid kit with equipment slots and stats, batch
+  crafting with unlockable recipes, weighted loot drops and an inventory panel, not in this repository):
+  <https://kelvarionworks.com/assets/?utm_source=github#godot-inventory-crafting>
