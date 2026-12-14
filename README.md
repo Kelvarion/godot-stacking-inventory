@@ -31,7 +31,7 @@ Limits: no UI panel and no drag and drop in this sample; items are ids and count
 
 ## How it was made
 
-Written with AI assistance and checked by automated tests.
+Made with AI tools: the code is written by AI and checked by automated tests.
 
 ## License
 
@@ -39,6 +39,8 @@ Written with AI assistance and checked by automated tests.
 
 ## More
 
+- Tutorial for the full kit: <https://kelvarionworks.com/assets/docs/inventory-crafting/tutorial/>
+- Documentation: <https://kelvarionworks.com/assets/docs/inventory-crafting/>
 - This sample on itch.io: <https://kelvarion.itch.io/godot-stacking-inventory>
 - The full Inventory, Equipment & Crafting Kit (separate paid kit with equipment slots and stats, batch
   crafting with unlockable recipes, weighted loot drops and an inventory panel, not in this repository):
