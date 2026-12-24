@@ -105,8 +105,12 @@ func space_for(item_id: String) -> int:
 ## Returns the leftover that did not fit (0 means everything was added).
 func add_item(item_id: String, amount := 1) -> int:
 	var item := registry.get_item(item_id)
-	if item == null or amount <= 0:
+	if item == null:
+		if amount > 0:
+			push_warning("KlvInventory.add_item: unknown item id '%s' (nothing added). Register it in the KlvItemRegistry first." % item_id)
 		return maxi(amount, 0)
+	if amount <= 0:
+		return 0
 	var to_place := mini(amount, space_for(item_id))
 	var left := to_place
 	for index in _ids.size():
