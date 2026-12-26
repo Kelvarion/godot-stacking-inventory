@@ -18,6 +18,8 @@ var equip_slot := ""
 ## Stat bonuses while worn, for example {"attack": 6.0, "defense": 2.0}.
 var modifiers := {}
 var color := Color.WHITE
+## Optional picture for the panels. Without one they draw a colored tile with two letters. Not part of to_dict().
+var icon: Texture2D
 var description := ""
 ## Shop value. The kit never uses it; it is there for your own code.
 var value := 0

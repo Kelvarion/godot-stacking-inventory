@@ -29,9 +29,10 @@ bag.apply_dict(saved)            # skips ids you no longer have
 
 Limits: no UI panel and no drag and drop in this sample; items are ids and counts (no durability or per-item data).
 
-## How it was made
+## Tests and art
 
-Made with AI tools: the code is written by AI and checked by automated tests.
+Checked by automated tests.
+The demo uses pixel art by Kenney (CC0) and the font Jersey 15 (SIL OFL 1.1), see `demo/art/CREDITS.txt`.
 
 ## License
 

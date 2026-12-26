@@ -10,7 +10,7 @@ The walkthrough with runnable examples is `README.txt` in this folder: read the 
 - Items are ids and counts: `KlvItem.make(id, name, category, max_stack, weight)` registered in a `KlvItemRegistry`; never rename an id after you ship.
 - `add_item(id, count)` returns the LEFTOVER that did not fit; `remove_item` returns how many were taken. `max_weight` of 0 means no weight limit.
 - `to_dict()` / `apply_dict()` give plain JSON-safe data.
-- The Lite has only `KlvInventory`, `KlvItem` and `KlvItemRegistry`. Equipment, crafting, loot and the panel are in the full kit: do not write code that uses `KlvEquipment`, `KlvCraftingSystem`, `KlvLootTable` or `KlvInventoryPanel` in a project that has the Lite alone.
+- The Lite has only `KlvInventory`, `KlvItem` and `KlvItemRegistry`. Equipment, crafting, loot and the panel are in the full kit: do not write code that uses `KlvEquipment`, `KlvCraftingSystem`, `KlvLootTable`, `KlvInventoryPanel` or `KlvEquipmentPanel` in a project that has the Lite alone.
 
 ## Godot 3 idioms: do not use them
 This is Godot 4 GDScript 2.0. Write the Godot 4 form:
@@ -107,6 +107,8 @@ var equip_slot := ""
 ## Stat bonuses while worn, for example {"attack": 6.0, "defense": 2.0}.
 var modifiers := {}
 var color := Color.WHITE
+## Optional picture for the panels. Without one they draw a colored tile with two letters. Not part of to_dict().
+var icon: Texture2D
 var description := ""
 ## Shop value. The kit never uses it; it is there for your own code.
 var value := 0
