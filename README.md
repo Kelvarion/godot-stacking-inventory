@@ -3,6 +3,9 @@
 A slot-based inventory with stacking, a slot limit and an optional weight limit, in typed GDScript. `add_item()`
 returns whatever did not fit, so nothing is lost silently, and the whole inventory saves as plain JSON-safe data.
 
+If this saved you an hour, a quick star rating or 1-line comment on our itch.io page helps a tiny indie studio show up in search.
+[Rate or comment on itch.io](https://kelvarion.itch.io/godot-stacking-inventory)
+
 Tested on Godot 4.3, 4.7.2 and 4.8 (standard build, Windows). Web, mobile and C# projects have not been tested.
 
 ## Try it
