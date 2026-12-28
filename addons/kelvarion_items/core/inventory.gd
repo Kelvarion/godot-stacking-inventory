@@ -262,8 +262,10 @@ func to_dict() -> Dictionary:
 
 
 ## Loads a saved dictionary into this inventory (the UI keeps its reference).
-## Stacks whose id the registry no longer knows are skipped; the return value
-## says how many. Saved slots beyond this inventory's size go to free slots.
+## Saved slots beyond this inventory's size, and what is over a stack size you have lowered since, go to
+## other stacks and free slots. Nothing is dropped silently: a stack whose id the registry no longer
+## knows, or that cannot be placed in full, is counted in the return value, and add_failed tells you
+## the item and the amount that did not fit. Loading emits no item_added.
 func apply_dict(data: Dictionary) -> int:
 	var skipped := 0
 	for index in _ids.size():
@@ -286,13 +288,36 @@ func apply_dict(data: Dictionary) -> int:
 		elif index < _ids.size():
 			_ids[index] = item_id
 			_counts[index] = mini(count, item.max_stack)
+			if count > item.max_stack:
+				overflow.append([item_id, count - item.max_stack])
 		else:
 			overflow.append([item_id, count])
 	for entry in overflow:
-		if add_item(entry[0], entry[1]) > 0:
+		var left := _restore(entry[0], entry[1])
+		if left > 0:
 			skipped += 1
+			add_failed.emit(entry[0], left)
 	changed.emit()
 	return skipped
+
+
+# Puts loaded goods into matching stacks and free slots without announcing a pick-up. Returns what did not fit.
+func _restore(item_id: String, amount: int) -> int:
+	var cap := registry.get_item(item_id).max_stack
+	var left := mini(amount, space_for(item_id))
+	var placed := left
+	for index in _ids.size():
+		if left > 0 and _ids[index] == item_id and _counts[index] > 0:
+			var put := mini(left, cap - _counts[index])
+			_counts[index] += put
+			left -= put
+	for index in _ids.size():
+		if left > 0 and _counts[index] <= 0:
+			var put := mini(left, cap)
+			_ids[index] = item_id
+			_counts[index] = put
+			left -= put
+	return amount - placed
 
 
 static func from_dict(data: Dictionary, p_registry: KlvItemRegistry) -> KlvInventory:
