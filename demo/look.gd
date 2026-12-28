@@ -51,4 +51,7 @@ static func make(panel := "panel_beigeLight", button := "brown", ink := Color("#
 	for state: String in ["font_color", "font_hover_color", "font_pressed_color", "font_focus_color", "font_hover_pressed_color"]:
 		theme.set_color(state, "Button", button_ink)
 	theme.set_color("font_disabled_color", "Button", Color(button_ink, 0.55))
+	# Without these two a tooltip keeps Godot's dark panel under our dark ink.
+	theme.set_stylebox("panel", "TooltipPanel", box(panel, 12.0))
+	theme.set_color("font_color", "TooltipLabel", ink)
 	return theme
